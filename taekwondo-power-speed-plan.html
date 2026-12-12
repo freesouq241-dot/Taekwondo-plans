@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إعداد القدرة والسرعة للاعبي التايكوندو</title>
+<meta name="claude:search" content="برنامج بالعربية لإعداد لاعبي التايكوندو (قتال) من الشباب والدرجة الأولى للبطولات المحلية والدولية على مدى ١٠ أسابيع. يشمل البليومتريك والقوة الانفجارية والقوة المميزة بالسرعة وتحمل القوة وتحمل السرعة، مع رابط فيديو لكل تمرين. تصميم للموبايل بألوان الدوبوك الأبيض والأزرق والأحمر.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f6f8;--surface:#fff;--ink:#14213d;--muted:#5a6479;--line:#dde1ea;--red:#c8102e;--blue:#1d4ed8;--soft:#eceff5;--on:#fff;
+--c-strength:#c8102e;--c-power:#b45309;--c-match:#1d4ed8;--c-aero:#15803d;--c-core:#475569;--c-tactic:#0e7490;--c-rest:#8a93a6;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--surface:#18203a;--ink:#eef1f8;--muted:#a3adc4;--line:#2a3453;--red:#ff5a73;--blue:#7aa2ff;--soft:#222b49;--c-strength:#ff5a73;--c-power:#f5a524;--c-match:#7aa2ff;--c-aero:#4ade80;--c-core:#a3b1c9;--c-tactic:#38bdf8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--surface:#18203a;--ink:#eef1f8;--muted:#a3adc4;--line:#2a3453;--red:#ff5a73;--blue:#7aa2ff;--soft:#222b49;--c-strength:#ff5a73;--c-power:#f5a524;--c-match:#7aa2ff;--c-aero:#4ade80;--c-core:#a3b1c9;--c-tactic:#38bdf8;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,system-ui,sans-serif;font-size:17px;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.3;margin:8px 0 6px;font-weight:800}
+.sub{color:var(--muted);margin:0}
+.belt{height:6px;border-radius:3px;margin:16px 0 0;background:linear-gradient(to left,var(--blue) 50%,var(--red) 50%)}
+h2{font-size:20px;margin:28px 0 10px;font-weight:800}
+.picker{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:18px}
+.picker p{margin:0 0 8px;font-weight:700;font-size:15px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.opt{flex:1 1 0;min-width:96px;font:inherit;font-weight:700;padding:11px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt:focus-visible,.chip:focus-visible,.vid:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--soft);border-right:5px solid var(--red);font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+.chip{flex:0 0 auto;width:46px;height:46px;border-radius:50%;font:inherit;font-weight:800;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.chip.dl{border-style:dashed}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pc b{font-size:19px}.pc p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.days{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-right:6px solid var(--c);border-radius:12px;padding:12px 14px}
+.day.today{box-shadow:0 0 0 2px var(--c)}
+.dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dn{font-weight:800;font-size:19px}
+.tag{font-size:13px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:999px;padding:0 10px;line-height:1.7}
+.now{font-size:13px;font-weight:700;background:var(--c);color:var(--on);border-radius:999px;padding:0 10px;line-height:1.7}
+.dt{font-weight:700;margin:2px 0 2px}
+.dg{color:var(--muted);font-size:15px;margin:0 0 6px}
+.day ul{list-style:none;margin:0;padding:0}
+.ex{padding:9px 0;border-top:1px solid var(--line)}
+.eh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.en{font-weight:700}.rx{font-weight:800;color:var(--c)}
+.cue{color:var(--muted);font-size:15px;margin:1px 0 3px}
+.vid{font-size:15px;font-weight:700;color:var(--blue);text-decoration:none}
+.rest{color:var(--muted);margin:0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box ul{margin:0;padding:0 18px 0 0}.box li{margin:5px 0}
+.warn{border-right:5px solid var(--red)}
+.foot{margin-top:14px;color:var(--muted);font-size:14px}
+@media print{.picker,.chips{display:none}body{background:#fff;color:#000}.day,.box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>إعداد القدرة والسرعة لبطولات التايكوندو</h1>
+<p class="sub">10 أسابيع للشباب والدرجة الأولى: بليومتريك وقوة انفجارية وقوة مميزة بالسرعة، مع تحمل القوة وتحمل السرعة.</p>
+<div class="belt" aria-hidden="true"></div>
+
+<section class="picker" aria-label="اختيار المستوى">
+  <p>المستوى</p>
+  <div class="row"><button class="opt" data-lv="youth" aria-pressed="true">شباب (15–17)</button><button class="opt" data-lv="elite" aria-pressed="false">الدرجة الأولى (18+)</button></div>
+</section>
+<p class="note" id="lNote"></p>
+
+<h2>اختر الأسبوع</h2>
+<div class="chips" id="chips"></div>
+<div class="pc" id="pc"></div>
+<ul class="days" id="days"></ul>
+<p class="foot">إحماء 15 دقيقة قبل كل حصة. في البليومتريك والقوة الانفجارية خذ راحة 2 إلى 3 دقائق بين المجموعات، فالجودة أهم من العدد. روابط الفيديو تفتح نتائج بحث يوتيوب لكل تمرين، وتقدر تفعّل الترجمة العربية.</p>
+
+<h2>كيف يتدرج الحمل</h2>
+<div class="box"><ul>
+<li>الأسابيع 1–2: تعلّم تقنية الهبوط والقفز وبناء القاعدة.</li>
+<li>الأسابيع 3–5: رفع القدرة الانفجارية والقوة المميزة بالسرعة.</li>
+<li>الأسابيع 6–8: تحمل السرعة وتحمل القوة بمواصفات المباراة.</li>
+<li>الأسبوعان 9 و10: شدة عالية بحجم أقل ثم تخفيف قبل البطولة. الأسبوعان 5 و8 تخفيف.</li>
+</ul></div>
+
+<h2>تنبيهات مهمة</h2>
+<div class="box warn"><ul>
+<li>أوقف التمرين عند هبوط جودة الأداء أو الإرهاق الشديد، فالقفز والتحميل مع التعب يرفعان خطر الإصابة.</li>
+<li>اترك 48 ساعة على الأقل بين حصتين مجهدتين لنفس العضلات.</li>
+<li>التمارين الثقيلة والمتقدمة (Depth Jump وPower Clean) تتطلب مدربًا يصحح التقنية.</li>
+<li>أي ألم في الركبة أو الكاحل أو الظهر يعني توقفًا وفحصًا طبيًا.</li>
+</ul></div>
+</div>
+
+<script>
+var EX={
+pg:["Pogo Jumps","pogo jumps plyometric technique","قفزات قصيرة سريعة على مشط القدم وركبة شبه مفرودة.","p",""],
+cm:["Countermovement Jump","countermovement jump technique","انزل بسرعة ثم اقفز لأقصى ارتفاع واهبط بهدوء.","p",""],
+sj:["Squat Jump","squat jump proper form","من وضع السكوات اقفز بقوة واهبط على الركبتين المثنيتين.","p",""],
+bj:["Box Jump","box jump proper form landing","اهبط على الصندوق بهدوء ثم انزل بخطوة، لا تقفز للأسفل.","p",""],
+lj:["Broad Jump","standing broad jump technique","مرجحة الذراعين ثم قفزة أفقية والهبوط بثبات.","p",""],
+sk:["Lateral Bound (Skater)","lateral bound plyometric technique","قفزة جانبية بعيدة والهبوط على رجل واحدة بثبات.","p",""],
+hh:["Hurdle Hops","hurdle hops plyometric","قفز متتالٍ فوق الحواجز بأقل زمن ملامسة للأرض.","p",""],
+dj:["Drop Jump","drop jump plyometric technique","انزل من ارتفاع منخفض واقفز فورًا بأقل ملامسة للأرض.","p","a"],
+sl:["Single-Leg Hop","single leg hop plyometric progressions","اقفز للأمام على رجل واحدة وثبّت الهبوط ثانيتين.","p","a"],
+db:["Depth Jump","depth jump technique reactive strength","من صندوق 30–40 سم اهبط واقفز فورًا لأقصى ارتفاع.","p","oa"],
+js:["Jump Squat بوزن خفيف","jump squat with light weight form","بوزن يسمح بأقصى سرعة في كل تكرار.","e",""],
+kb:["Kettlebell Swing","kettlebell swing proper form","الحوض يدفع الوزن للأمام، لا ترفعه بالذراعين.","e",""],
+mt:["رمي الكرة الطبية من الصدر","medicine ball chest pass explosive","ادفع بأقصى سرعة من الصدر مع تمدد الجسم.","e",""],
+ms:["Medicine Ball Slam","medicine ball slam form","ارفع الكرة فوق الرأس واضرب بكامل الجسم.","e",""],
+mr:["رمي الكرة الطبية بالدوران","medicine ball rotational throw explosive","القوة تبدأ من الورك ثم الجذع ثم الذراع، مثل الركلة الدائرية.","e",""],
+ht:["Hip Thrust سريع","barbell hip thrust form","ارفع الحوض بسرعة وثبّت ثانية في القمة.","e",""],
+tb:["Trap Bar Jump","trap bar jump technique","وزن خفيف واقفز بأقصى سرعة والهبوط بهدوء.","e","oa"],
+pc:["Power Clean","power clean technique beginners","الحركة السريعة المتفجرة بإشراف مدرب فقط.","e","oa"],
+bk:["ركلات بمقاومة الحبل المطاطي","resistance band kick taekwondo training","اضرب بأقصى سرعة والحبل يقاوم الرجل، وارجع بتحكم.","b",""],
+pd:["ركلات باد بأقصى سرعة","taekwondo fast kicks pad drill speed","ركلات متتالية خفيفة وسريعة بدون استعراض قوة.","b",""],
+dk:["ركلة مزدوجة على الباد","taekwondo double kick pad drill","الركلة الثانية تنطلق قبل أن تلمس الأولى الأرض.","b",""],
+sp:["انطلاقة 10 أمتار","10 meter acceleration sprint technique","ميل للأمام وخطوات قصيرة قوية في الأول.","m",""],
+rc:["تمرين رد الفعل مع شريك","reaction drill taekwondo partner","استجب لإشارة الشريك بهجوم أو دفاع فوري.","b",""],
+st:["هجوم بخطوة للأمام","taekwondo step in attack drill speed","اقطع المسافة بخطوة سريعة ثم اضرب فورًا.","b",""],
+pp:["Plyo Push-Up","plyometric push up form","ادفع بقوة حتى ترتفع اليدان، واهبط بكوعين مثنيين.","p","a"],
+wl:["Walking Lunges","walking lunge form","خطوات متتالية وجذع مستقيم بدون ميل.","h",""],
+gq:["Goblet Squat","goblet squat form","وزن عند الصدر والنزول المتحكم والصعود السريع.","h",""],
+bp:["Burpee","burpee proper form","حافظ على الجذع مشدودًا ولا تنهار في الأسفل.","h",""],
+pl:["Plank","plank proper form","جسم مستقيم وبطن مشدودة.","u",""],
+hb:["ضرب كيس الركلات","kicking bag endurance training taekwondo","ركلات متتالية بتقنية ثابتة حتى آخر ثانية.","u",""],
+mc:["Mountain Climbers","mountain climbers form","الحوض ثابت والركبتان تتبادلان بسرعة.","u",""],
+rw:["Inverted Row","inverted row form","اسحب صدرك نحو العارضة وشد لوحي الكتف.","h",""],
+pu:["ضغط","push up proper form","جسم مستقيم وحركة كاملة.","h",""],
+rs:["Repeated Sprints","repeated sprint ability training","أقصى سرعة في كل محاولة والراحة قصيرة.","w",""],
+sh:["Shuttle Run","5-10-5 shuttle drill technique","غيّر الاتجاه بخفض الجسم وتحريك القدمين.","w",""],
+kw:["ركلات متقطعة على الكيس","taekwondo kick intervals bag conditioning","اضرب بأقصى سرعة ثم ارتح بالمشي.","w",""],
+pr:["جولات باد عالية الشدة","taekwondo pad round conditioning","اشتغل بشدة المباراة مع تغيير الركلات.","w",""],
+jr:["قفز الحبل المتقطع","jump rope intervals boxing conditioning","سرعة عالية للقدمين مع الحفاظ على الإيقاع.","w",""],
+ld:["سلم الرشاقة ثم سبرنت","agility ladder drills to sprint","اخرج من السلم بانطلاقة قصيرة بأقصى سرعة.","w",""],
+br:["حبال المعركة (Battle Ropes)","battle ropes intervals technique","حركة قوية سريعة وجذع مستقر.","w",""],
+sw:["سباحة خفيفة","freestyle swimming recovery technique","نفس منتظم وحمل خفيف على المفاصل.","d",""],
+by:["دراجة هادئة","easy cycling recovery for athletes","مقاومة خفيفة وإيقاع مريح.","d",""],
+mo:["مرونة وتنقل المفاصل","mobility routine for martial arts athletes","حركات بطيئة للورك والكاحل والعمود الفقري.","d",""],
+fr:["تدليك بالفوم رولر","foam rolling legs routine","اضغط بلطف على العضلات وتجنب المفاصل.","d",""]
+};
+var P={ply:["pg","cm","sj","bj","lj","sk","hh","dj","sl","db"],exp:["js","kb","mt","ms","mr","ht","tb","pc"],ss:["bk","pd","dk","sp","rc","st","pp"],se:["wl","gq","bp","pl","hb","mc","rw","pu"],spe:["rs","sh","kw","pr","jr","ld","br"],rec:["sw","by","mo","fr"]};
+var PH=[["تجهيز","تعلّم تقنية الهبوط والقفز وبناء قاعدة القوة والتحمل"],["قدرة","رفع القدرة الانفجارية والقوة المميزة بالسرعة"],["نوعي","تحمل السرعة وتحمل القوة بمواصفات المباراة"],["ذروة","شدة عالية بحجم أقل قبل البطولة"]];
+var WK=[[0,3],[0,3],[1,4],[1,4],[1,3,1],[2,4],[2,5],[2,4,1],[3,3],[3,2]];
+var LN={youth:"الشباب (15–17): ركّز على تقنية الهبوط وبأوزان خفيفة إلى متوسطة وبإشراف مدرب، وتخطّى التمارين المتقدمة جدًا.",elite:"الدرجة الأولى (18+): مجموعة إضافية وتمارين متقدمة مثل Depth Jump وPower Clean، بشرط إتقان التقنية وإشراف مدرب."};
+var S={lv:"youth",wk:1};
+try{var s=JSON.parse(localStorage.getItem("tkd-power")||"null");if(s&&s.lv&&s.wk){S=s;}}catch(e){}
+var TI=(new Date().getDay()+1)%7;
+function el(){return S.lv==="elite";}
+function ph(){return WK[S.wk-1][0];}
+function rx(k){var W=WK[S.wk-1],p=W[0],s=Math.min(6,W[1]+(el()?1:0));
+ if(k==="p")return s+"×"+[6,5,5,4][p]+" مرات";
+ if(k==="e")return s+"×"+[5,5,4,3][p]+" مرات";
+ if(k==="b")return s+"×"+[8,8,6,6][p]+" ثوانٍ";
+ if(k==="m")return (s+2)+"×"+[10,10,15,10][p]+" متر";
+ if(k==="h")return s+"×"+[12,15,20,12][p];
+ if(k==="u")return s+"×"+[30,40,45,30][p]+" ثانية";
+ if(k==="w")return (s+2)+"×"+[10,12,15,10][p]+" ثانية بأقصى سرعة، راحة "+[40,30,25,60][p]+" ثانية";
+ return [20,20,25,15][p]+" دقيقة";}
+function pick(key,n){var p=ph(),L=P[key].filter(function(id){var f=EX[id][4];return !((!el()&&f.indexOf("o")>=0)||(p===0&&f.indexOf("a")>=0));});
+ var st=(S.wk*3)%L.length,o=[];for(var i=0;i<n;i++){o.push(L[(st+i)%L.length]);}
+ return o.map(function(id){var e=EX[id];return {n:e[0],c:e[2],q:e[1],r:rx(e[3])};});}
+function li(o){return '<li class="ex"><div class="eh"><span class="en">'+o.n+'</span><span class="rx">'+o.r.replace(/×/g,"\u200E×\u200E")+'</span></div><div class="cue">'+o.c+'</div><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(o.q)+'">▶ شاهد الفيديو</a></li>';}
+function day(i,n,c,tag,t,g,items){return '<li class="day'+(i===TI?' today':'')+'" style="--c:var('+c+')"><div class="dh"><span class="dn">'+n+'</span><span class="tag">'+tag+'</span>'+(i===TI?'<span class="now">اليوم</span>':'')+'</div><div class="dt">'+t+'</div>'+(g?'<p class="dg">'+g+'</p>':'')+(items?'<ul>'+items.map(li).join('')+'</ul>':'<p class="rest">راحة كاملة. نم جيدًا وكُل جيدًا.</p>')+'</li>';}
+function render(){
+ var p=ph(),W=WK[S.wk-1],h="";
+ h+=day(0,"السبت","--c-power","بليومتريك","بليومتريك للرجلين","تحسين سرعة رد فعل العضلة وزمن الملامسة للأرض.",pick("ply",4));
+ h+=day(1,"الأحد","--c-strength","قوة انفجارية","قوة انفجارية","رفع أقصى قوة تنتجها في أقل زمن.",pick("exp",4));
+ h+=day(2,"الاثنين","--c-match","قوة مميزة بالسرعة","قوة مميزة بالسرعة","ركلات ولكمات وانطلاقات بأقصى سرعة مع مقاومة خفيفة.",pick("ss",4));
+ h+=day(3,"الثلاثاء","--c-aero","استشفاء","استشفاء نشط","تخفيف التعب وتحسين الاستشفاء.",pick("rec",2));
+ h+=day(4,"الأربعاء","--c-core","تحمل قوة","تحمل القوة (دائرة تمارين)","نفّذ التمارين متتالية بدون راحة، ثم ارتح دقيقتين بين الدورات.",pick("se",4));
+ h+=day(5,"الخميس","--c-tactic","تحمل سرعة","تحمل السرعة","تكرار أقصى سرعة بأقل راحة، مثل جولة المباراة.",pick("spe",3));
+ h+=day(6,"الجمعة","--c-rest","راحة","راحة","",null);
+ document.getElementById("days").innerHTML=h;
+ document.getElementById("pc").innerHTML='<b>الأسبوع '+S.wk+': مرحلة '+PH[p][0]+'</b><p>'+PH[p][1]+'.'+(W[2]?' هذا أسبوع تخفيف بحمل أقل.':'')+'</p>';
+ document.getElementById("lNote").textContent=LN[S.lv];
+ var c="";for(var i=1;i<=10;i++){c+='<button class="chip'+(WK[i-1][2]?' dl':'')+'" data-wk="'+i+'" aria-pressed="'+(i===S.wk)+'" aria-label="الأسبوع '+i+'">'+i+'</button>';}
+ document.getElementById("chips").innerHTML=c;
+ document.querySelectorAll("[data-lv]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lv===S.lv);});}
+document.addEventListener("click",function(e){var b=e.target.closest(".opt,.chip");if(!b)return;
+ if(b.dataset.lv)S.lv=b.dataset.lv;if(b.dataset.wk)S.wk=+b.dataset.wk;
+ try{localStorage.setItem("tkd-power",JSON.stringify(S));}catch(x){}render();});
+render();
+</script>
+</body>
+</html>
